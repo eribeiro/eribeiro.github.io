@@ -46,7 +46,7 @@ SOURCE_DIR="$(cd "$SOURCE_DIR" 2>/dev/null && pwd)" || {
   exit 1
 }
 
-for required_file in index.html app.js styles.css config.yaml; do
+for required_file in index.html app.js styles.css config.json; do
   if [[ ! -f "$SOURCE_DIR/$required_file" ]]; then
     printf 'Error: expected %s in %s\n' "$required_file" "$SOURCE_DIR" >&2
     exit 1
@@ -79,7 +79,7 @@ rsync "${RSYNC_ARGS[@]}" \
   --include='/index.html' \
   --include='/app.js' \
   --include='/styles.css' \
-  --include='/config.yaml' \
+  --include='/config.json' \
   --include='/data/***' \
   --include='/assets/***' \
   --include='/vendor/***' \
